@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Maze &amp; Graph Engine | CSE 6010 Showcase</title>
+  <meta name="description" content="Interactive BFS, DFS, and A* pathfinding and randomized DFS maze visualizer inspired by CSE 6010 C graph engine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">C Maze &amp; Graph Engine</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/c-maze-graph-engine" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Georgia Tech CSE 6010 Refactored · Strict C11 + ASan/UBSan</p>
+      <h1>Maze &amp; Graph Pathfinding Visualizer</h1>
+      <p class="lead">
+        Interactive companion to the C11 adjacency-list maze engine—generate spanning-tree mazes via <strong>Randomized DFS</strong>, draw custom walls, and watch <strong>BFS</strong>, <strong>DFS</strong>, and <strong>A*</strong> race from Start (S) to Goal (G).
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="tool-group">
+          <label class="field-lbl">Algorithm
+            <select id="algoSelect">
+              <option value="bfs">BFS (Shortest Path)</option>
+              <option value="astar" selected>A* (Manhattan)</option>
+              <option value="dfs">DFS (Depth-First)</option>
+            </select>
+          </label>
+          <label class="field-lbl">Brush
+            <select id="brushSelect">
+              <option value="wall" selected>Draw / Erase Wall</option>
+              <option value="start">Move Start (S)</option>
+              <option value="goal">Move Goal (G)</option>
+            </select>
+          </label>
+          <label class="field-lbl">Speed
+            <select id="speedSelect">
+              <option value="8" selected>Fast (8ms)</option>
+              <option value="25">Medium (25ms)</option>
+              <option value="0">Instant</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tool-group">
+          <button id="btnRun" class="btn-primary" type="button">▶ Run Search</button>
+          <button id="btnCompare" class="btn-outline" type="button">⚖ Compare All 3</button>
+          <button id="btnMaze" class="btn-outline" type="button">↻ New DFS Maze</button>
+          <button id="btnClearWalls" class="btn-outline" type="button">Clear Walls</button>
+        </div>
+      </div>
+
+      <div class="canvas-shell">
+        <canvas id="mazeCanvas" width="725" height="475" aria-label="Interactive maze grid"></canvas>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="swatch start"></i> Start (S)</span>
+        <span><i class="swatch goal"></i> Goal (G)</span>
+        <span><i class="swatch wall"></i> Wall</span>
+        <span><i class="swatch visited"></i> Visited Frontier</span>
+        <span><i class="swatch path"></i> Final Path</span>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>Active Run Metrics</h2>
+          <p id="statusLine">Click "Run Search" or draw walls on the grid.</p>
+        </div>
+        <div id="kpiGrid" class="kpi-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>Algorithm Comparison (Current Grid)</h2>
+          <p>BFS and A* guarantee shortest unweighted paths; A* visits fewer cells using Manhattan distance.</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th class="num">Visited</th>
+              <th class="num">Path Length</th>
+              <th>Optimal?</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/c-maze-graph-engine" target="_blank" rel="noopener">c-maze-graph-engine</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
